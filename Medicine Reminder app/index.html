@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine Reminder</title>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #a9aaaf;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.container {
+    background:#a9aaaf;
+    padding: 25px;
+    margin-bottom: 10px;
+
+    display: flex;               
+    justify-content: space-between;
+    align-items: stretch;       
+    gap: 40px;                     
+}
+
+.left-card,
+.right-card {
+    flex: 1;           
+     border-radius: 20px;
+    background: #fff;  
+    border: 1px solid #ccc; 
+    padding: 10px;     
+}
+
+.left-card  { max-width: 30%; }
+.right-card { max-width: 60%; }
+
+
+
+.symbol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.totals {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+
+.start {
+    background-color: #ffffff;
+    padding: 50px;
+    font-size: medium;
+    justify-content: center;
+}
+
+.bell {
+    width: 50px;
+    height: 50px;
+}
+
+.total.medicines,
+.total.reminders 
+{
+
+    background-color: rgb(117, 124, 159);
+    padding: 15px;           
+    border-radius: 8px;
+    margin-top: 8px;
+    justify-content: center;
+    font-size: 0.9rem;          
+    display: inline-block;      
+}
+.form input[type="text"],
+.form input[type="time"],
+.form input[type="date"],
+.form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #feffff;
+    border-radius: 4px;
+
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    background-color: rgb(248, 252, 255);
+}
+
+.all.medicines {
+    display: flex;
+    gap: 20px;
+    background-color: #fdfeff;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.group{
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    background-color: #a9aaaf;;
+    justify-content: center;
+    align-items: center;
+}
+
+.c1, .c2, .c3 {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 600px;
+}
+
+.edit-btn, .delete-btn {
+    color: white;
+    padding: 15px 80px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    }
+
+.edit-btn {
+    background-color: #f2b81b;
+}
+
+.delete-btn {
+    background-color: #f44336;
+}
+
+</style>
+</head>
+<body>
+    <h1> &#128138;Medicine Reminder App</h1>
+    <div class="container">
+        
+        <div class="left-card">
+            <div class="start">
+                <h2><font color="purple"> <center>Upcoming Reminder</center></font></h2>
+            </div>
+            <div class="symbol">
+                <img class="bell" src="https://cdn-icons-png.flaticon.com/512/1827/1827392.png" alt="Bell Icon">
+            
+            <h3>NO UPCOMING REMINDERS </h3>
+            <p>All Reminders for today are completed</p>
+            </div>
+            <div class="totals">
+                <div class="total medicines">
+                    <p>Total Medicines: 0</p>
+                </div>
+                <div class="total reminders">
+                    <p>Total Reminders: 0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-card">
+            <div class="start">
+                <h2><font color="purple"> Add New Reminder</font></h2>
+            </div>
+            <div class="form">
+            <label for="medicine">Medicine Name:</label>
+            <input type="text" id="medicine" name="medicine" placeholder="Enter medicine name">
+
+            <label for="Medicine Type">Medicine Type:</label>
+            <input type="text" id="medicine-type" name="medicine-type" placeholder="Enter medicine type">
+
+            <label for="dosage">Dosage:</label>
+            <input type="text" id="dosage" name="dosage" placeholder="Enter dosage">
+
+            <label for="frequency">Frequency:</label>
+            <input type="text" id="frequency" name="frequency" placeholder="Enter frequency">
+</div>
+<div class="form2">
+            <label for="time">Time:</label>
+            <input type="time" id="time" name="time">
+
+            <button class="add">Add Reminder</button>
+            <label for="Start Date">Start Date:</label>
+            <input type="date" id="start-date" name="start-date">
+
+            <label for="End Date">End Date:</label>
+            <input type="date" id="end-date" name="end-date">
+
+            <label for="Notes">Notes:</label>
+            <textarea id="notes" name="notes" placeholder="Additional notes"></textarea>
+</div>
+        </div>
+        
+    </div>
+
+<nav>
+    <div class="all medicines">
+        <a href="#">All Medicines</a>
+        <a href="#">Active</a>
+        <a href="#">Completed</a>
+    </div>
+    <div class="text">
+        <h2><font color="purple">Your Medicines</font></h2>
+        <div class="group">
+        <div class="c1">
+            <h2>Paracetamol</h2>
+            <p>&#128138;Dosage: 500mg</p>
+            <p>&#128257;Frequency: Twice a day</p>
+            <p>&#9200;Time: 08:00 AM, 08:00 PM</p>
+            <p>&#128197;Start Date: 2024-06-01</p>
+            <p>&#128197;End Date: 2024-06-10</p>
+            <p>&#128221;Notes: Take after meals</p>
+            <div class="buttons">
+            <button class="edit-btn">✏️ Edit</button>
+            <button class="delete-btn">🗑️ Delete</button>
+            </div>
+    </div>
+
+    <div class="c2">
+            <h2>Vitamin-C</h2>
+            <p>&#128138;Dosage: 500mg</p>
+            <p>&#128257;Frequency: Twice a day</p>
+            <p>&#9200;Time: 08:00 AM, 08:00 PM</p>
+            <p>&#128197;Start Date: 2024-06-01</p>
+            <p>&#128197;End Date: 2024-06-10</p>
+            <p>&#128221;Notes: Take after meals</p>
+            <button class="edit-btn">✏️ Edit</button>
+            <button class="delete-btn">🗑️ Delete</button>
+    </div>
+
+    <div class="c3">
+            <h2>Amoxicillin</h2>
+            <p>&#128138;Dosage: 500mg</p>
+            <p>&#128257;Frequency: Twice a day</p>
+            <p>&#9200;Time: 08:00 AM, 08:00 PM</p>
+            <p>&#128197;Start Date: 2024-06-01</p>
+            <p>&#128197;End Date: 2024-06-10</p>
+            <p>&#128221;Notes: Take after meals</p>
+            <button class="edit-btn">✏️ Edit</button>
+            <button class="delete-btn">🗑️ Delete</button>
+    </div>
+    </div>
+    </div>
+</nav>
+</body>
+</html>
